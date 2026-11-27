@@ -1,25 +1,32 @@
 {
   "name": "Enterprise Safety Shield",
-  "description": "Autonomous GLEIF LEI corporate compliance verification & cryptographic SHA-256 attestation node on Base Mainnet (x402 v2).",
+  "description": "Autonomous GLEIF LEI corporate compliance, parent-lineage & cryptographic SHA-256 attestation node on Base Mainnet (x402 v2).",
   "url": "https://enterprise-shield-node.onrender.com",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "protocol": "x402-v2",
   "network": "eip155:8453",
   "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
   "payTo": "0xef45b3724Fb9b676d5532f588c4a5d3cCb50Db17",
   "mcp_endpoint": "https://enterprise-shield-node.onrender.com/mcp",
+  "x402_manifest": "https://enterprise-shield-node.onrender.com/.well-known/x402.json",
   "endpoints": [
     {
+      "path": "/v1/verify-micro",
+      "price_usdc": 0.02,
+      "atomic": "20000",
+      "desc": "Micro GLEIF LEI existence & status check with SHA-256 attestation"
+    },
+    {
       "path": "/v1/verify-single",
-      "price_usdc": 0.25,
-      "atomic": "250000",
-      "desc": "Single-entity GLEIF LEI compliance verification & SHA-256 attestation"
+      "price_usdc": 0.05,
+      "atomic": "50000",
+      "desc": "Enriched single-entity GLEIF LEI + parent lineage & SHA-256 attestation"
     },
     {
       "path": "/v1/verify-batch",
       "price_usdc": 5.0,
       "atomic": "5000000",
-      "desc": "Batch GLEIF LEI verification (up to 50 entities) & SHA-256 attestation"
+      "desc": "Batch GLEIF LEI + parent lineage verification (up to 50 entities)"
     },
     {
       "path": "/v1/institutional-verify",

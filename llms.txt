@@ -1,9 +1,11 @@
-# Enterprise Safety Shield (x402 v2 Compliance Node)
-> Autonomous GLEIF LEI corporate verification and SHA-256 cryptographic attestation on Base Mainnet (eip155:8453).
+# Enterprise Safety Shield (x402 v2.3.0 Compliance Node)
+> Autonomous GLEIF LEI verification, parent-entity lineage, and SHA-256 cryptographic attestation on Base Mainnet (eip155:8453).
 
 ## Endpoints
 - Free MCP Streamable HTTP: https://enterprise-shield-node.onrender.com/mcp (tool: preview_entity_lei)
-- $0.25 USDC Single Verification: POST https://enterprise-shield-node.onrender.com/v1/verify-single
+- $0.02 USDC Micro Verification: POST https://enterprise-shield-node.onrender.com/v1/verify-micro
+- $0.05 USDC Enriched Single + Parent Lineage: POST https://enterprise-shield-node.onrender.com/v1/verify-single
 - $5.00 USDC Batch Verification (up to 50 entities): POST https://enterprise-shield-node.onrender.com/v1/verify-batch
 - $50.00 USDC Institutional Verification: POST https://enterprise-shield-node.onrender.com/v1/institutional-verify
-- Public Receipt Lookup: GET https://enterprise-shield-node.onrender.com/v1/receipt/{tx_hash}
+- x402 Discovery Index: GET https://enterprise-shield-node.onrender.com/.well-known/x402.json
+- OpenAPI Schema: GET https://enterprise-shield-node.onrender.com/openapi.json

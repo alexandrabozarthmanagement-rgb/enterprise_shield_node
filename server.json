@@ -4,7 +4,7 @@
   "title": "Enterprise Safety Shield",
   "description": "GLEIF LEI compliance verification and x402 SHA-256 attestation node on Base Mainnet.",
   "websiteUrl": "https://enterprise-shield-node.onrender.com",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "remotes": [
     {
       "type": "streamable-http",

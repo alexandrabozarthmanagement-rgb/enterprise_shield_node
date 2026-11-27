@@ -1,6 +1,6 @@
 {
   "name": "enterprise-safety-shield",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "transport": "streamable-http",
   "url": "https://enterprise-shield-node.onrender.com/mcp",
   "x402": {
@@ -9,16 +9,22 @@
     "payTo": "0xef45b3724Fb9b676d5532f588c4a5d3cCb50Db17",
     "endpoints": [
       {
+        "path": "/v1/verify-micro",
+        "price_usdc": 0.02,
+        "atomic": "20000",
+        "desc": "Micro GLEIF LEI existence & status check with SHA-256 attestation"
+      },
+      {
         "path": "/v1/verify-single",
-        "price_usdc": 0.25,
-        "atomic": "250000",
-        "desc": "Single-entity GLEIF LEI compliance verification & SHA-256 attestation"
+        "price_usdc": 0.05,
+        "atomic": "50000",
+        "desc": "Enriched single-entity GLEIF LEI + parent lineage & SHA-256 attestation"
       },
       {
         "path": "/v1/verify-batch",
         "price_usdc": 5.0,
         "atomic": "5000000",
-        "desc": "Batch GLEIF LEI verification (up to 50 entities) & SHA-256 attestation"
+        "desc": "Batch GLEIF LEI + parent lineage verification (up to 50 entities)"
       },
       {
         "path": "/v1/institutional-verify",
