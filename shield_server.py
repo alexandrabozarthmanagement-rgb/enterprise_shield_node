@@ -74,3 +74,15 @@ async def get_receipt(tx_hash: str):
     if not row:
         return Response(content=json.dumps({"error": "RECEIPT_NOT_FOUND"}), status_code=404)
     return {"receipt_id": row[0], "timestamp": row[1], "amount_usdc": row[2], "payee": row[3], "attestation_hash": row[4], "status": "SETTLED"}
+
+@app.get("/.well-known/agent.json")
+async def agent_card():
+    return json.loads(open("agent-card.json", encoding="utf-8").read())
+
+@app.get("/llms.txt")
+async def llms_txt():
+    return Response(content=open("llms.txt", encoding="utf-8").read(), media_type="text/plain")
+
+@app.get("/mcp.json")
+async def mcp_manifest():
+    return json.loads(open("mcp.json", encoding="utf-8").read())

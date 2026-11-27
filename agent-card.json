@@ -1,1 +1,33 @@
-{"name": 'Enterprise Safety Shield', "version": '2.0.0', "description": 'Autonomous digital tollbooth node for institutional verification requests.', "endpoints": {"verify": '/v1/institutional-verify'}} 
+{
+  "name": "Enterprise Safety Shield",
+  "version": "2.1.0",
+  "description": "Autonomous x402-gated institutional GLEIF compliance verification and SHA-256 attestation node on Base Mainnet.",
+  "url": "https://enterprise-shield-node.onrender.com",
+  "endpoints": {
+    "verify": "/v1/institutional-verify",
+    "receipt": "/v1/receipt/{tx_hash}"
+  },
+  "payment": {
+    "protocol": "x402",
+    "version": 2,
+    "network": "eip155:8453",
+    "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "amount": "50000000",
+    "price_usdc": 50.0,
+    "payTo": "0xef45b3724Fb9b676d5532f588c4a5d3cCb50Db17"
+  },
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "entity_name": {
+        "type": "string"
+      },
+      "jurisdiction": {
+        "type": "string"
+      },
+      "entities": {
+        "type": "array"
+      }
+    }
+  }
+}
