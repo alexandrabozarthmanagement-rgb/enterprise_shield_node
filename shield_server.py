@@ -33,7 +33,7 @@ def build_challenge(url: str, description: str, amount_atomic: str, example_body
             "network": "eip155:8453",
             "amount": amount_atomic,
             "asset": USDC_BASE,
-            "payTo": NODE_OPERATING_WALLET,
+            "payTo": NODE_OPERATOR_WALLET,
             "maxTimeoutSeconds": 60,
             "extra": {"name": "USD Coin", "version": "2"}
         }],
