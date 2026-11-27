@@ -26,7 +26,7 @@ async def main():
     async with httpx.AsyncClient() as client:
         # Step 1: Probe endpoint for 402 Payment Required challenge
         print("[1/2] Sending probe request to endpoint...")
-        res = await client.get(url)
+        res = await client.post(url, json={"entity_name": "Apple Inc."})
         print(f"      Response Status: HTTP {res.status_code}")
 
         if res.status_code == 402:
