@@ -3,7 +3,7 @@ import httpx
 url = "https://x402-list.com/api/v1/submit"
 payload = {
     "url": "https://enterprise-shield-node.onrender.com/v1/institutional-verify",
-    "name": "Enterprise Shield Node",
+    "name": "Enterprise Shield Node", "service_name": "Enterprise Safety Shield", "serviceName": "Enterprise Safety Shield", "title": "Enterprise Safety Shield",
     "description": "Gated institutional verification endpoint requiring 50 USDC on Base.",
     "email": "alexandrabozarthmanagement@gmail.com",
     "website_url": "https://enterprise-shield-node.onrender.com",
