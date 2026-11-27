@@ -255,3 +255,7 @@ async def serve_llms():
 @app.get("/.well-known/ai-plugin.json", include_in_schema=False)
 async def ai_plugin():
     return {"schema_version":"v1","name_for_human":"Enterprise Safety Shield","name_for_model":"enterprise_safety_shield","description_for_model":"Verify corporate legal entities via GLEIF LEI, resolve parent ownership lineage, and generate SHA-256 compliance attestations via x402 USDC payments on Base Mainnet.","auth":{"type":"none"},"api":{"type":"openapi","url":"https://enterprise-shield-node.onrender.com/openapi.json"}}
+
+@app.get("/.well-known/402index-verify.txt", include_in_schema=False)
+async def verify_402index():
+    return Response(content="1e5289682ee32052d8c1600a019c656ef08413b9c8e62ed60f3885755d7a4366", media_type="text/plain")
