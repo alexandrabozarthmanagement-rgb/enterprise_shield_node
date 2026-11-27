@@ -243,3 +243,15 @@ async def mcp_streamable_http(request: Request):
 @app.get("/favicon.ico", include_in_schema=False)
 async def favicon():
     return Response(status_code=204)
+
+@app.get("/robots.txt", include_in_schema=False)
+async def robots_txt():
+    return Response(content="User-agent: *\nAllow: /\nLLMs-Txt: https://enterprise-shield-node.onrender.com/llms.txt\n", media_type="text/plain")
+
+@app.get("/llms.txt", include_in_schema=False)
+async def serve_llms():
+    return Response(content=Path("llms.txt").read_text("utf-8") if Path("llms.txt").exists() else "Enterprise Safety Shield x402 API", media_type="text/plain")
+
+@app.get("/.well-known/ai-plugin.json", include_in_schema=False)
+async def ai_plugin():
+    return {"schema_version":"v1","name_for_human":"Enterprise Safety Shield","name_for_model":"enterprise_safety_shield","description_for_model":"Verify corporate legal entities via GLEIF LEI, resolve parent ownership lineage, and generate SHA-256 compliance attestations via x402 USDC payments on Base Mainnet.","auth":{"type":"none"},"api":{"type":"openapi","url":"https://enterprise-shield-node.onrender.com/openapi.json"}}
