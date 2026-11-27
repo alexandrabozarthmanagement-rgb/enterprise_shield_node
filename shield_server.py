@@ -5,7 +5,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-app = FastAPI(title="Enterprise Safety Shield API", version="2.3.0")
+app = FastAPI(title="Enterprise Safety Shield API", version="2.3.0", contact={"name": "Enterprise Safety Shield", "email": "alexandrabozarthmanagement@gmail.com"})
 NODE_OPERATOR_WALLET = "0xB105E32a7c1d11B5943c1884A8D949DE90Bf164a"
 FACILITATOR_VERIFY_URL = "https://gateway-api.circle.com/v1/x402/verify"
 FACILITATOR_SETTLE_URL = "https://gateway-api.circle.com/v1/x402/settle"
@@ -239,3 +239,7 @@ async def mcp_streamable_http(request: Request):
         payload = {"error": "PAYMENT_REQUIRED", "protocol": "x402", "version": 2, "price_usdc": price, "amount": amt, "network": "eip155:8453", "asset": USDC_BASE, "payTo": NODE_OPERATOR_WALLET, "endpoint": f"{BASE_URL}{path}"}
         return JSONResponse({"jsonrpc": "2.0", "id": req_id, "result": {"isError": True, "content": [{"type": "text", "text": json.dumps(payload)}]}})
     return JSONResponse({"jsonrpc": "2.0", "id": req_id, "error": {"code": -32601, "message": "Method not found"}})
+
+@app.get("/favicon.ico", include_in_schema=False)
+async def favicon():
+    return Response(status_code=204)
