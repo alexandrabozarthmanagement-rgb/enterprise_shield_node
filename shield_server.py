@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 app = FastAPI(title="Enterprise Safety Shield API", version="2.3.0")
-NODE_OPERATOR_WALLET = "0xef45b3724Fb9b676d5532f588c4a5d3cCb50Db17"
+NODE_OPERATOR_WALLET = "0xB105E32a7c1d11B5943c1884A8D949DE90Bf164a"
 FACILITATOR_VERIFY_URL = "https://gateway-api.circle.com/v1/x402/verify"
 FACILITATOR_SETTLE_URL = "https://gateway-api.circle.com/v1/x402/settle"
 APIFY_TOKEN = os.getenv("APIFY_TOKEN") or os.getenv("APIFY_API_TOKEN")
