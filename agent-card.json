@@ -1,33 +1,31 @@
 {
   "name": "Enterprise Safety Shield",
-  "version": "2.1.0",
-  "description": "Autonomous x402-gated institutional GLEIF compliance verification and SHA-256 attestation node on Base Mainnet.",
+  "description": "Autonomous GLEIF LEI corporate compliance verification & cryptographic SHA-256 attestation node on Base Mainnet (x402 v2).",
   "url": "https://enterprise-shield-node.onrender.com",
-  "endpoints": {
-    "verify": "/v1/institutional-verify",
-    "receipt": "/v1/receipt/{tx_hash}"
-  },
-  "payment": {
-    "protocol": "x402",
-    "version": 2,
-    "network": "eip155:8453",
-    "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-    "amount": "50000000",
-    "price_usdc": 50.0,
-    "payTo": "0xef45b3724Fb9b676d5532f588c4a5d3cCb50Db17"
-  },
-  "inputSchema": {
-    "type": "object",
-    "properties": {
-      "entity_name": {
-        "type": "string"
-      },
-      "jurisdiction": {
-        "type": "string"
-      },
-      "entities": {
-        "type": "array"
-      }
+  "version": "2.2.0",
+  "protocol": "x402-v2",
+  "network": "eip155:8453",
+  "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+  "payTo": "0xef45b3724Fb9b676d5532f588c4a5d3cCb50Db17",
+  "mcp_endpoint": "https://enterprise-shield-node.onrender.com/mcp",
+  "endpoints": [
+    {
+      "path": "/v1/verify-single",
+      "price_usdc": 0.25,
+      "atomic": "250000",
+      "desc": "Single-entity GLEIF LEI compliance verification & SHA-256 attestation"
+    },
+    {
+      "path": "/v1/verify-batch",
+      "price_usdc": 5.0,
+      "atomic": "5000000",
+      "desc": "Batch GLEIF LEI verification (up to 50 entities) & SHA-256 attestation"
+    },
+    {
+      "path": "/v1/institutional-verify",
+      "price_usdc": 50.0,
+      "atomic": "50000000",
+      "desc": "Institutional compliance verification & cryptographic ledger receipt"
     }
-  }
+  ]
 }
