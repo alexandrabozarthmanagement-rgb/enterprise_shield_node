@@ -179,67 +179,6 @@ async def verify_main(request: Request):
     log_receipt(tx_hash, timestamp, 50.00, attestation_hash)
     return JSONResponse({"status": "INSTITUTIONAL_VERIFIED", "verified": True, "timestamp": timestamp, "tx_hash": tx_hash, "payee": NODE_OPERATOR_WALLET, "attestation_hash": attestation_hash, "verification_report": records}, headers={"PAYMENT-RESPONSE": payment_resp_b64})
 
-@app.post("/v1/verify-batch")
-async def verify_batch(request: Request):
-    auth_header = request.headers.get("PAYMENT-SIGNATURE") or request.headers.get("X-Payment-Authorization") or request.headers.get("X-Payment")
-    challenge = build_challenge(f"{BASE_URL}/v1/verify-batch", "Batch GLEIF LEI + parent lineage verification (up to 50 entities) ($5.00 USDC on Base).", "5000000", {"entities": [{"entity_name": "Apple Inc.", "jurisdiction": "US"}]})
-    if not auth_header:
-        encoded = base64.b64encode(json.dumps(challenge).encode()).decode()
-        return Response(content=json.dumps(challenge), status_code=402, headers={"PAYMENT-REQUIRED": encoded, "X-PAYMENT-REQUIRED": encoded})
-    body = await request.json() if await request.body() else {}
-    entities = body.get("entities") or ([{"entity_name": body.get("entity_name", ""), "jurisdiction": body.get("jurisdiction", "")}] if body.get("entity_name") else [])
-    async with httpx.AsyncClient(timeout=60.0) as client:
-        tx_hash, payment_resp_b64, err = await verify_and_settle(client, auth_header, challenge["accepts"][0])
-        if err:
-            return err
-        results = [{"query": (i.get("entity_name", "") if isinstance(i, dict) else str(i)), "records": await query_gleif_enriched(client, i.get("entity_name", "") if isinstance(i, dict) else str(i), i.get("jurisdiction", "") if isinstance(i, dict) else "", True)} for i in entities[:50]]
-    timestamp = int(time.time())
-    attestation_hash = hashlib.sha256(json.dumps(results, sort_keys=True).encode()).hexdigest()
-    log_receipt(tx_hash, timestamp, 5.00, attestation_hash)
-    return JSONResponse({"status": "BATCH_VERIFIED", "tier": "batch", "count": len(results), "timestamp": timestamp, "tx_hash": tx_hash, "payee": NODE_OPERATOR_WALLET, "attestation_hash": attestation_hash, "verification_report": results}, headers={"PAYMENT-RESPONSE": payment_resp_b64})
-
-@app.post("/v1/verify-batch")
-async def verify_batch(request: Request):
-    auth_header = request.headers.get("PAYMENT-SIGNATURE") or request.headers.get("X-Payment-Authorization") or request.headers.get("X-Payment")
-    challenge = build_challenge(f"{BASE_URL}/v1/verify-batch", "Batch GLEIF LEI + parent lineage verification (up to 50 entities) ($5.00 USDC on Base).", "5000000", {"entities": [{"entity_name": "Apple Inc.", "jurisdiction": "US"}]})
-    if not auth_header:
-        encoded = base64.b64encode(json.dumps(challenge).encode()).decode()
-        return Response(content=json.dumps(challenge), status_code=402, headers={"PAYMENT-REQUIRED": encoded, "X-PAYMENT-REQUIRED": encoded})
-    body = await request.json() if await request.body() else {}
-    entities = body.get("entities") or ([{"entity_name": body.get("entity_name", ""), "jurisdiction": body.get("jurisdiction", "")}] if body.get("entity_name") else [])
-    async with httpx.AsyncClient(timeout=60.0) as client:
-        tx_hash, payment_resp_b64, err = await verify_and_settle(client, auth_header, challenge["accepts"][0])
-        if err:
-            return err
-        results = [{"query": (i.get("entity_name", "") if isinstance(i, dict) else str(i)), "records": await query_gleif_enriched(client, i.get("entity_name", "") if isinstance(i, dict) else str(i), i.get("jurisdiction", "") if isinstance(i, dict) else "", True)} for i in entities[:50]]
-    timestamp = int(time.time())
-    attestation_hash = hashlib.sha256(json.dumps(results, sort_keys=True).encode()).hexdigest()
-    log_receipt(tx_hash, timestamp, 5.00, attestation_hash)
-    return JSONResponse({"status": "BATCH_VERIFIED", "tier": "batch", "count": len(results), "timestamp": timestamp, "tx_hash": tx_hash, "payee": NODE_OPERATOR_WALLET, "attestation_hash": attestation_hash, "verification_report": results}, headers={"PAYMENT-RESPONSE": payment_resp_b64})
-
-@app.post("/v1/institutional-verify")
-async def verify_main(request: Request):
-    auth_header = request.headers.get("PAYMENT-SIGNATURE") or request.headers.get("X-Payment-Authorization") or request.headers.get("X-Payment")
-    challenge = build_challenge(f"{BASE_URL}/v1/institutional-verify", "Institutional compliance verification API endpoint gated by x402 tollbooth ($50.00 USDC on Base).", "50000000", {"entity_name": "Apple Inc.", "jurisdiction": "US"})
-    if not auth_header:
-        encoded = base64.b64encode(json.dumps(challenge).encode()).decode()
-        return Response(content=json.dumps(challenge), status_code=402, headers={"PAYMENT-REQUIRED": encoded, "X-PAYMENT-REQUIRED": encoded})
-    body = await request.json() if await request.body() else {}
-    async with httpx.AsyncClient(timeout=300.0) as client:
-        tx_hash, payment_resp_b64, err = await verify_and_settle(client, auth_header, challenge["accepts"][0])
-        if err:
-            return err
-        if not APIFY_TOKEN:
-            return JSONResponse({"error": "APIFY_TOKEN_MISSING"}, status_code=500)
-        apify_resp = await client.post(APIFY_ACTOR_URL, headers={"Authorization": f"Bearer {APIFY_TOKEN}"}, json=body)
-        if apify_resp.status_code not in (200, 201):
-            return JSONResponse({"error": "APIFY_EXECUTION_FAILED", "details": apify_resp.text}, status_code=502)
-        records = apify_resp.json()
-    timestamp = int(time.time())
-    attestation_hash = hashlib.sha256(json.dumps(records, sort_keys=True).encode()).hexdigest()
-    log_receipt(tx_hash, timestamp, 50.00, attestation_hash)
-    return JSONResponse({"status": "INSTITUTIONAL_VERIFIED", "verified": True, "timestamp": timestamp, "tx_hash": tx_hash, "payee": NODE_OPERATOR_WALLET, "attestation_hash": attestation_hash, "verification_report": records}, headers={"PAYMENT-RESPONSE": payment_resp_b64})
-
 @app.get("/v1/receipt/{tx_hash}")
 async def get_receipt(tx_hash: str):
     conn = sqlite3.connect("enterprise_ledger.db")
