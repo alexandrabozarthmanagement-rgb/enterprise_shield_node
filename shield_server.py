@@ -7,8 +7,8 @@ load_dotenv()
 
 app = FastAPI(title="Enterprise Safety Shield API", version="2.3.0", contact={"name": "Enterprise Safety Shield", "email": "alexandrabozarthmanagement@gmail.com"})
 NODE_OPERATOR_WALLET = "0xB105E32a7c1d11B5943c1884A8D949DE90Bf164a"
-FACILITATOR_VERIFY_URL = "https://gateway-api.circle.com/v1/x402/verify"
-FACILITATOR_SETTLE_URL = "https://gateway-api.circle.com/v1/x402/settle"
+FACILITATOR_VERIFY_URL = "https://facilitator.ultravioletadao.xyz/verify"
+FACILITATOR_SETTLE_URL = "https://facilitator.ultravioletadao.xyz/settle"
 APIFY_TOKEN = os.getenv("APIFY_TOKEN") or os.getenv("APIFY_API_TOKEN")
 APIFY_ACTOR_URL = "https://api.apify.com/v2/acts/JvK8lfLD8cuMa33yS/run-sync-get-dataset-items"
 USDC_BASE = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
