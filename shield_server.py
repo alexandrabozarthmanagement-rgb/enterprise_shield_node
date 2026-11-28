@@ -34,7 +34,7 @@ def build_challenge(url: str, description: str, amount_atomic: str, example_body
             "amount": amount_atomic,
             "asset": USDC_BASE,
             "payTo": NODE_OPERATOR_WALLET,
-            "maxTimeoutSeconds": 60,
+            "maxTimeoutSeconds": 432000,
             "extra": {"name": "USD Coin", "version": "2"}
         }],
         "extensions": {
