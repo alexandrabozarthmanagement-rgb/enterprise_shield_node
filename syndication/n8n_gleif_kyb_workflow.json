@@ -1,0 +1,46 @@
+{
+  "name": "Automated GLEIF LEI & KYB Entity Compliance Verification",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "kyb-verify",
+        "responseMode": "lastNode"
+      },
+      "name": "Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "Run actor",
+        "actorId": "enterprise-compliance-shield~enterprise-compliance-shield",
+        "customBody": "={\"entity_name\": \"{{$json.body.entity_name}}\", \"jurisdiction\": \"{{$json.body.jurisdiction || \\\"US\\\"}}\"}"
+      },
+      "name": "Apify GLEIF Compliance Shield",
+      "type": "n8n-nodes-base.apify",
+      "typeVersion": 1,
+      "position": [
+        500,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook Trigger": {
+      "main": [
+        [
+          {
+            "node": "Apify GLEIF Compliance Shield",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

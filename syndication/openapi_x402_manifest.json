@@ -1,0 +1,38 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Enterprise Safety Shield x402 API",
+    "version": "2.3.0",
+    "x-payment-protocol": "x402-v2",
+    "x-network": "eip155:8453",
+    "x-asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "x-payTo": "0xB105E32a7c1d11B5943c1884A8D949DE90Bf164a"
+  },
+  "servers": [
+    {
+      "url": "https://enterprise-shield-node.onrender.com"
+    }
+  ],
+  "paths": {
+    "/v1/verify-micro": {
+      "post": {
+        "summary": "Micro GLEIF LEI Verification ($0.02 USDC)"
+      }
+    },
+    "/v1/verify-single": {
+      "post": {
+        "summary": "Single Entity GLEIF LEI Verification ($0.05 USDC)"
+      }
+    },
+    "/v1/institutional-verify": {
+      "post": {
+        "summary": "Institutional KYB & Parent Lineage ($0.10 USDC)"
+      }
+    },
+    "/v1/verify-batch": {
+      "post": {
+        "summary": "Batch GLEIF LEI Verification ($0.25 USDC)"
+      }
+    }
+  }
+}

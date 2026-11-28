@@ -1,0 +1,11 @@
+{
+  "name": "io.github.alexandrabozarthmanagement-rgb/enterprise-safety-shield",
+  "version": "2.3.0",
+  "description": "GLEIF LEI corporate verification, parent ownership lineage, and SHA-256 compliance attestations settled via x402 Base Mainnet USDC.",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://enterprise-shield-node.onrender.com/mcp"
+    }
+  ]
+}
