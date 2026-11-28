@@ -259,3 +259,7 @@ async def ai_plugin():
 @app.get("/.well-known/402index-verify.txt", include_in_schema=False)
 async def verify_402index():
     return Response(content="1e5289682ee32052d8c1600a019c656ef08413b9c8e62ed60f3885755d7a4366", media_type="text/plain")
+
+@app.get("/.well-known/mcp.json")
+def well_known_mcp():
+    return {"name":"Enterprise Safety Shield","version":"1.0.0","description":"Real-time GLEIF LEI, parent lineage, and corporate regulatory compliance verification with SHA-256 cryptographic attestation.","endpoint":"https://enterprise-shield-node.onrender.com","tools":[{"name":"verify_micro","price_usdc":0.02},{"name":"verify_single","price_usdc":0.05},{"name":"verify_batch","price_usdc":5.0},{"name":"institutional_verify","price_usdc":50.0}]}
